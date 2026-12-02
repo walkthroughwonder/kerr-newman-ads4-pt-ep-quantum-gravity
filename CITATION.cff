@@ -6,6 +6,14 @@ authors:
   - family-names: Rosero
     given-names: Edwin
 repository-code: "https://github.com/walkthroughwonder/kerr-newman-ads4-pt-ep-quantum-gravity"
+doi: "10.5281/zenodo.24738198"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24738198"
+    description: "Version v1.0.2 Zenodo archival release"
+  - type: doi
+    value: "10.5281/zenodo.24738197"
+    description: "Concept DOI representing all versions"
 license: MIT
 version: "1.0.2"
 date-released: "2026-12-01"

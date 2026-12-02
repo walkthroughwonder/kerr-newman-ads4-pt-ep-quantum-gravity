@@ -1,5 +1,6 @@
 # PT-Symmetry-Breaking Exceptional Points and 1/4-BPS Super-Schwarzian Transitions in Coupled 4D Kerr and Kerr–Newman–AdS₄ Quantum Gravity
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24738198.svg)](https://doi.org/10.5281/zenodo.24738198)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Standalone, zero-finite-difference 2D $(r,\theta)$ computational and analytical framework for one-loop quantum gravity on rotating 4D Kerr, Kerr–$\mathrm{AdS}_4$, and coupled Einstein–Maxwell–$\Lambda$ Kerr–Newman–$\mathrm{AdS}_4$ black holes — extending our Paper I vacuum suite ([`kerr-ads4-1loop-quantum-gravity`](https://github.com/walkthroughwonder/kerr-ads4-1loop-quantum-gravity), Zenodo DOI [`10.5281/zenodo.24717016`](https://doi.org/10.5281/zenodo.24717016)).
