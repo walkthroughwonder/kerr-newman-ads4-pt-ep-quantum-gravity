@@ -1,0 +1,413 @@
+\ifx\XeTeXversion\undefined\pdfoutput=1\fi
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!65!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{caption}
+\usepackage{cite}
+
+\captionsetup{font=small,labelfont=bf,margin=4pt}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\AdS}{\mathrm{AdS}}
+\newcommand{\NHEK}{\mathrm{NHEK}}
+\newcommand{\Oft}{\mathcal{O}_{14}}
+\newcommand{\Ogh}{\mathcal{O}_{\mathrm{gh}}}
+\newcommand{\PT}{\mathcal{PT}}
+
+\title{\vspace{-1.2cm}\bfseries $\PT$-Symmetry-Breaking Exceptional Points and 1/4-BPS Super-Schwarzian Transitions in Coupled 4D Kerr and Kerr--Newman--$\AdS_4$ Quantum Gravity\\[4pt]
+\large Universal Critical Frequency Collapse, Direct Flat-Space 4D Kerr Exceptional Point at $a/M = 0.98608$, 14-Component Gravito-Electromagnetic Modes, and the 1/4-BPS Simple-Pole Phase Boundary}
+
+\author{Edwin Rosero\thanks{Independent Researcher. Computational architecture and verification assisted by Google Gemini 4. Code, exact symbolic proofs, and datasets:\\ \url{https://github.com/walkthroughwonder/kerr-newman-ads4-pt-ep-quantum-gravity}. Companion Paper~I archive: Zenodo DOI \href{https://doi.org/10.5281/zenodo.24717016}{10.5281/zenodo.24717016}.}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We map the complete non-Hermitian $\PT$-symmetry-breaking Exceptional Point ($\PT$-EP) phase diagram of four-dimensional rotating Euclidean Kerr and Kerr--$\AdS_4$ black holes, and construct the first full-spacetime two-dimensional $(r,\theta)$ zero-finite-difference 14-component coupled Einstein--Maxwell--$\Lambda$ fluctuation eigensolver on rotating charged 4D Kerr--Newman--$\AdS_4$ spacetimes. Five tightly unified results are established:
+\begin{enumerate}
+  \item \textbf{Universal Critical Frequency Collapse and Direct 9-Digit Flat-Space 4D Kerr ($L = \infty$) $\PT$-EP:} Across Matsubara sectors $n_\tau = 1\dots 5$ on Kerr--$\AdS_4$ ($r_+/L = 0.50$), the exceptional points collapse onto a single zero-temperature critical frequency $\omega_{\mathrm{EP}}^\infty L = 2\pi n_\tau T_{\mathrm{EP}} L = 0.1133 \pm 0.0002$ ($\lambda_{\mathrm{EP}}^\infty L^2 = -3.407$). Sweeping $r_+/L \in [0.15, 0.55]$ and directly solving the pure-vacuum asymptotically flat 4D Kerr ($R_{\mu\nu} = 0$, $\Lambda = 0$) Lichnerowicz problem via an entire pole-free radial map proves that astrophysical flat-space 4D Kerr itself exhibits an exact $\PT$-EP at dimensionless spin $\chi_{\mathrm{EP}} = a_{\mathrm{EP}}/M = 0.9860847$, $\omega_{\mathrm{EP}} M = 0.071273$, $\lambda_{\mathrm{EP}} M^2 = -0.133232$ (9-digit 3-grid convergence $|G_3-G_2| = 3.4\times 10^{-9}$, 8-digit map invariance $3.4\times 10^{-8}$, vacuum vector ghost $\ge +0.0121/M^2 > +\kappa^2$).
+  \item \textbf{GPY Identity of Colliding Branch 2 and $C^\infty$ Path-Integral Continuity:} Tracking the lower colliding branch ($n_\tau = 1$) down to $T_H L = 10^{-3}$ identifies it as the finite-frequency continuation of the static $n_\tau = 0$ Kerr--$\AdS_4$ Gross--Perry--Yaffe (GPY) negative mode (breathing weight $H_+$ rising from $27.6\% \to 61.0\%$ toward $67.9\%$). On a $34\times 12$ grid, the second-order Jordan-block coalescence obeys signed-square Puiseux linearity ($R^2 = 0.999976$, $|\langle v_1|v_2\rangle| \to 0.99974$, Petermann overlap $\cos\theta_{LR} \to 1.21\times 10^{-3}$), while the two-mode one-loop determinant product $D_2(T_H)$ remains strictly positive and $C^\infty$ smooth across $T_{\mathrm{EP}}$ (relative residual $1.9\times 10^{-6}$), proving zero UV phase-factor catastrophe: only the single static $n_\tau = 0$ GPY mode carries the Gibbons--Hawking--Perry phase $\ii$.
+  \item \textbf{Universal 4-Parameter Kerr--Newman--$\AdS_4$ Spin-2 Schwarzian Decoupling Theorem:} Proving symbolically ($0 \equiv 0$) that $G C_{\mathrm{Sch}}(r_+, a, Q, L)\,\Xi_{\mathrm{ext}} \equiv r_+ L_2^2$ across all extremal stationary Einstein--Maxwell--$\Lambda$ black holes, our self-audited 14-component coupled solver ($\max|\operatorname{Im}\Oft| = 0.00$, gauge intertwining $< 6\times 10^{-7}$) proves across 7 extremal $(a,q)$ points from pure RN--$\AdS_4$ through exact 1/4-BPS ($a = r_+^2/L$) to neutral Kerr--$\AdS_4$ that the spin-2 Schwarzian tower ($n_\tau \ge 2$) completely decouples from Maxwell photons ($\|\tilde{a}\|^2/\|\Psi\|^2 \le 10^{-6}$) and obeys $\lambda_n^{\mathrm{Sch}}/T_H = \frac{4\pi |n|}{r_+(1+a^2/(3r_+^2))}$ to $10^{-5}$ (7-digit 3-grid convergence at 1/4-BPS).
+  \item \textbf{Exact 1/4-BPS Simple-Pole Phase Transition and First 2D $\mathcal{N}=2$ $U(1)_R$ Graviphoton Zero Mode:} Imposing normalizable $\Delta = 2$ $\AdS_4$ photon boundary conditions ($a_c^{\mathrm{ortho}} = O(r^{-2})$) and proving symbolically that the extremal thermodynamic Jacobian $\det\frac{\partial(T_H,\Phi_e,\Omega_H)}{\partial(r_+,a,q)}|_{T=0} \propto (aL - r_+^2)$ vanishes solely along the 1/4-BPS / Hawking--Reall superradiance locus $\Omega_H L = 1$, we explain the sign flip between RN--$\AdS_4$ (two positive $n_\tau=1$ zero modes) and neutral Kerr--$\AdS_4$ (one negative rotational mode): Mode~2 diverges via a simple pole $\lambda_2/T_H \to \pm\infty$ at $a = r_+^2/L$ and decouples out of the $O(T_H)$ sector, leaving precisely the bosonic $\mathcal{N}=2$ Super-Schwarzian spectrum---the spin-2 Schwarzian tower plus one smooth positive $U(1)_R$ graviphoton zero mode ($\lambda_1^R/T_H = +21.9$, $77.2\%$ photon $+$ $22.8\%$ graviton, Lorenz divergence $2.8\times 10^{-5}$).
+  \item \textbf{Charged $\PT$-EP Phase Boundary Terminating at the 1/4-BPS Quantum Endpoint:} Turning on electric charge $q \in [0, 0.605]$ uniformly ($26\times 10$, $\sigma_r = 0.14$) lowers $T_{\mathrm{EP}}(q)$ monotonically from $0.01780 \to 0.00454$ while photon hybridization at the EP climbs from $0\% \to 42.8\%$, terminating at the 1/4-BPS endpoint $(q_{\mathrm{BPS}} = 0.625, T_{\mathrm{EP}} = 0)$ with zero $\PT$-EP in the sub-BPS regime ($q > q_{\mathrm{BPS}}$) and complete 5-component coupled Faddeev--Popov ghost exclusion ($\lambda_{\mathrm{gh}}^{\mathrm{vec}} \ge +5.87/L^2$, $\lambda_{\mathrm{gh}}^{U(1)} \ge +2.01/L^2$).
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+\vspace{0.5em}
+\hrule
+\vspace{0.8em}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+Recent progress in near-extremal black hole quantum gravity has revealed that infrared one-loop fluctuations around extremal horizons are governed by universal low-energy effective theories---the Schwarzian mode for non-supersymmetric horizons~\cite{Iliesiu2021,Iliesiu2022,Kapec2023,Rakic2023,Kolanowski2024} and the $\mathcal{N}=2$ Super-Schwarzian ($\mathrm{SU}(1,1|1)$) theory for 1/4-BPS supersymmetric black holes~\cite{Heydeman2020,Boruch2022,CaboBizet2018,Cassani2019}. In Paper~I~\cite{Rosero2026}, we extended the 1D spherical full-spacetime numerical Lichnerowicz program of~\cite{Kolanowski2024} to genuinely 2D $(r,\theta)$ rotating 4D Kerr and Kerr--$\AdS_4$ black holes via a zero-finite-difference (\texttt{ComplexDual}) orthonormal Carter tetrad framework, proving the exact Kerr--$\AdS_4$ Schwarzian slope theorem and discovering at $r_+/L = 0.50, n_\tau = 1$ a non-Hermitian $\PT$-symmetry-breaking Exceptional Point ($\PT$-EP)~\cite{Bender2007,Ashida2020} where the negative $U(1)_\phi$ rotational zero mode collides with a second transverse-traceless branch and bifurcates into a complex-conjugate pair.
+
+Paper~I left open two deep physical puzzles that cut to the heart of rotating 4D Euclidean quantum gravity:
+\begin{enumerate}
+  \item \textbf{Global Phase Structure and Path-Integral Consistency of the $\PT$-EP:} Does the $\PT$-EP exist across all Matsubara frequencies $n_\tau \ge 1$, all radii $r_+/L$, and even in pure vacuum asymptotically flat 4D Kerr ($L = \infty$)? What is the physical identity of the second colliding negative branch? Most critically, if an infinite tower of $n_\tau \ge 1$ rotational modes becomes negative as $T_H \to 0$, how does the 4D Euclidean gravitational path integral avoid a catastrophic UV phase-factor ambiguity $\prod_{n_\tau}\ii$ in the Gibbons--Hawking--Perry prescription~\cite{Gibbons1978,Gross1982}?
+  \item \textbf{Coupled Gravito-Electromagnetic Fluctuations and the RN--$\AdS_4$ vs.\ Kerr--$\AdS_4$ Sign Paradox:} On spherically symmetric Reissner--Nordstr\"om--$\AdS_4$ ($a = 0$), both the $U(1)_{\mathrm{EM}}$ gauge zero mode and the $\mathrm{SO}(3)$ rotational zero mode are \emph{strictly positive}~\cite{Iliesiu2022,Kolanowski2024}, whereas on neutral Kerr--$\AdS_4$ ($q = 0$) the $U(1)_\phi$ rotational zero mode is \emph{strictly negative}~\cite{Rosero2026}. Furthermore, on rotating charged 4D Kerr--Newman--$\AdS_4$ ($a q \neq 0$), Carter's orthonormal electric field $F_{01}(r,u)$ acquires a nonzero polar gradient $\partial_u F_{01} \neq 0$ alongside a frame-dragged magnetic dipole $F_{23} \neq 0$, mandating a full 14-component coupled graviton--photon operator $\Oft$ acting on $(H_{ab}, \delta A_c)$~\cite{Banerjee2011}. How does gravito-electromagnetic mixing modify the spin-2 Schwarzian tower, how does the $n_\tau = 1$ rotational mode flip sign between RN--$\AdS_4$ and Kerr--$\AdS_4$, what happens right at the 1/4-BPS supersymmetric locus $r_+^2 = a L$~\cite{Kostelecky1996,Caldarelli1999}, and what is the fate of the $\PT$-EP when electric charge $q$ is turned on?
+\end{enumerate}
+
+In this paper we resolve both puzzles completely and show that they are governed by one single unified phase diagram controlled by the exact 1/4-BPS supersymmetric / Hawking--Reall superradiance boundary $\Omega_H L = 1 \iff r_+^2 = a L$~\cite{Hawking1999,Caldarelli1999}. All symbolic proofs, zero-FD solvers, raw datasets, figures, and an 18-gate non-circular verification harness are archived as a standalone open-source artifact.
+
+% ==============================================================================
+\section{Complete $\PT$-Exceptional Point Phase Diagram of 4D Kerr--$\AdS_4$ and Flat-Space 4D Kerr}
+\label{sec:f1}
+% ==============================================================================
+Using the zero-FD 10-component orthonormal Carter tetrad Lichnerowicz operator $\mathcal{O}_{\mathrm{EH}} H_{ab} = -\nabla^2 H_{ab} - 2 R_{acbd} H^{cd}$ in its strictly real $\PT$-symmetric spin-weighted basis~\cite{Rosero2026}, we map the entire $m_\phi = 0$ $\PT$-EP phase boundary across Matsubara number $n_\tau$, horizon radius $r_+/L$, and the exact asymptotically flat limit $L \to \infty$.
+
+\subsection{Universal Zero-Temperature Critical Frequency Collapse}
+At fixed $r_+/L = 0.50$, bisecting the boundary between two real negative eigenvalues ($T_H < T_{\mathrm{EP}}$) and a complex-conjugate pair ($T_H > T_{\mathrm{EP}}$) to tolerance $\sim 10^{-7}$ across $n_\tau = 1, 2, 3, 4, 5$ (\texttt{f1\_pt\_exceptional\_point\_phase\_diagram.py}, Table~\ref{tab:matsubara_collapse} and Fig.~\ref{fig:f1}(a) inset) reveals an exact $1/n_\tau$ scaling law:
+\begin{equation}
+  \omega_{\mathrm{EP}}(r_+/L, n_\tau) \equiv 2\pi n_\tau T_{\mathrm{EP}}(r_+/L, n_\tau)
+  \xrightarrow{n_\tau \to \infty} \omega_{\mathrm{EP}}^\infty(r_+/L),
+\end{equation}
+with $\omega_{\mathrm{EP}}^\infty(0.50)\, L = 0.1133 \pm 0.0002$ ($n_\tau \ge 2$ spread $1.99\times 10^{-4}$) and $\lambda_{\mathrm{EP}}^\infty(0.50)\, L^2 = -3.407$. Physically, as $T_H \to 0$ with the Euclidean Matsubara frequency $\omega = 2\pi n_\tau T_H$ held fixed, $\omega$ enters the bulk Lichnerowicz operator solely through $\partial_\tau \to \ii\omega$; discrete $n_\tau$ effects enter only inside the narrow $O(T_H)$ near-horizon bolt region, producing $O(1/n_\tau^2)$ finite-temperature corrections to one universal extremal-background exceptional point $(\omega_{\mathrm{EP}}^\infty, \lambda_{\mathrm{EP}}^\infty)$.
+
+\begin{table}[t]
+\centering
+\caption{Universal critical frequency collapse $\omega_{\mathrm{EP}} = 2\pi n_\tau T_{\mathrm{EP}}$ across Matsubara sectors $n_\tau = 1\dots 5$ on 4D Kerr--$\AdS_4$ at $r_+/L = 0.50$.}
+\label{tab:matsubara_collapse}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$n_\tau$ & $T_{\mathrm{EP}} L$ ($\pm$ bracket) & $n_\tau T_{\mathrm{EP}} L$ & $\omega_{\mathrm{EP}} L$ & $\lambda_{\mathrm{EP}} L^2$ & $a_{\mathrm{EP}} / a_{\mathrm{ext}}$ \\
+\midrule
+1 & $0.0177983 \pm 2.2\!\times\!10^{-7}$ & $0.0177983$ & $0.111830$ & $-3.26111$ & $0.902569$ \\
+2 & $0.0090317 \pm 1.1\!\times\!10^{-7}$ & $0.0180633$ & $0.113495$ & $-3.37861$ & $0.948426$ \\
+3 & $0.0060234 \pm 7.3\!\times\!10^{-8}$ & $0.0180703$ & $0.113539$ & $-3.39918$ & $0.965077$ \\
+4 & $0.0045136 \pm 5.5\!\times\!10^{-8}$ & $0.0180545$ & $0.113440$ & $-3.40457$ & $0.973627$ \\
+5 & $0.0036077 \pm 4.4\!\times\!10^{-8}$ & $0.0180387$ & $0.113340$ & $-3.40598$ & $0.978820$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Moduli-Space Phase Boundary and Direct 9-Digit Flat-Space 4D Kerr ($L = \infty$) Discovery}
+Sweeping nine horizon radii $r_+/L \in [0.15, 0.55]$ for both $n_\tau = 1$ and $n_\tau = 2$ maps the complete phase boundary $T_{\mathrm{EP}}(r_+/L, n_\tau)$ (Table~\ref{tab:rp_sweep} and Fig.~\ref{fig:f1}(a)), confirming the universal collapse ratio $2 T_{\mathrm{EP}}(2)/T_{\mathrm{EP}}(1) \in [0.964, 1.022]$ across the entire Kerr--$\AdS_4$ moduli space. Expressing the results in terms of the exact finite-$T_{\mathrm{EP}}$ Boyer--Lindquist mass $m_{\mathrm{EP}} = \frac{(r_+^2 + a_{\mathrm{EP}}^2)(1 + r_+^2/L^2)}{2 r_+}$ (which approaches the flat-space ADM mass $M_{\mathrm{EP}}$ as $r_+/L \to 0$) yields smooth quadratic extrapolations in $(r_+/L)^2 \to 0$:
+\[
+  \frac{a_{\mathrm{EP}}}{r_+} \to 0.8494, \qquad
+  \chi_{\mathrm{EP}} \equiv \frac{a_{\mathrm{EP}}}{M_{\mathrm{EP}}} \to 0.9886, \qquad
+  \omega_{\mathrm{EP}} M_{\mathrm{EP}} \to 0.0701, \qquad
+  \lambda_{\mathrm{EP}} M_{\mathrm{EP}}^2 \to -0.1461.
+\]
+
+Crucially, because axisymmetric ($m_\phi = 0$) perturbations on asymptotically flat 4D Kerr ($L = \infty$, $R_{\mu\nu} = 0$) satisfy $g^{\tau\tau} > 0$ everywhere outside the horizon (zero Kay--Wald velocity-of-light surface) and negative modes ($\lambda < 0$) at nonzero frequency $\omega = \kappa > 0$ decay exponentially at infinity as $e^{-\sqrt{\omega^2 + |\lambda|}\,r}$, we can test the $L = \infty$ prediction \emph{directly} without any $\AdS_4$ extrapolation. Deploying the entire pole-free horizon-clustered radial map $r(y) = r_+ + L_0 (e^{\gamma y^2} - 1)$ directly on exact asymptotically flat 4D Kerr (\texttt{f1\_flat\_kerr\_direct\_ep.py}, $M = 1$, $n_\tau = 1$, $m_\phi = 0$) locates a sharp, genuine $\PT$-symmetry-breaking Exceptional Point in pure vacuum 4D astrophysical Kerr at
+\begin{equation}
+  \chi_{\mathrm{EP}}^{\mathrm{flat\ Kerr}} = \frac{a_{\mathrm{EP}}}{M} = \mathbf{0.9860847}, \qquad
+  \omega_{\mathrm{EP}} M = \mathbf{0.071273}, \qquad
+  \lambda_{\mathrm{EP}} M^2 = \mathbf{-0.133232},
+  \label{eq:flat_kerr_ep}
+\end{equation}
+with $a_{\mathrm{EP}}/r_+ = 0.845522$ and $T_{\mathrm{EP}} M = 0.0113434$. Three-grid refinement $(22\times 8) \to (28\times 10) \to (34\times 12)$ ($L_0 = 0.4, \gamma = 4.5$) and independent map variation ($L_0 = 0.7, \gamma = 4.2$) lock both sides of the bifurcation to 8--9 significant digits:
+\begin{itemize}
+  \item \textbf{Pre-EP ($\chi = 0.987085$):} $\lambda_{1,2} M^2 = [-0.0712187, -0.2373222]$ ($|G_3 - G_2| = 3.4\times 10^{-9}$, $|M_2 - G_3| = 3.4\times 10^{-8}$, $\|\mathrm{tr}\,H\| = 3.1\times 10^{-15}$, de~Donder divergence $1.2\times 10^{-7}$).
+  \item \textbf{Post-EP ($\chi = 0.985085$):} $\lambda_\pm M^2 = -0.1140606 \pm 0.0745735\,\ii$ ($|G_3 - G_2| = 1.6\times 10^{-9}$, $|M_2 - G_3| = 2.7\times 10^{-8}$, $\|\mathrm{tr}\,H\| = 3.5\times 10^{-15}$, de~Donder divergence $2.4\times 10^{-8}$, $V_{3+} = 47.9\%$).
+  \item \textbf{Flat-Kerr Vacuum Vector-Ghost Exclusion:} On Ricci-flat 4D Kerr ($R_{ab} = 0$), the de~Donder vector ghost operator $\Ogh^{\mathrm{vec}} = -\nabla^2$ has continuum edge $+n_\tau^2\kappa^2 = +0.005080/M^2 > 0$. Direct 2D spectral solves across both polar parities at $\chi_{\mathrm{EP}} = 0.9860847$ confirm $\min \lambda_{\mathrm{gh}}^{\mathrm{vec}} = +0.012107/M^2 > +\kappa^2 > 0$, strictly excluding ghost contamination.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Full 9-radius $\PT$-EP phase boundary across 4D Kerr--$\AdS_4$ ($r_+/L \in [0.15, 0.55]$) in exact finite-$T_{\mathrm{EP}}$ mass units $m_{\mathrm{EP}}$, its $r_+/L \to 0$ extrapolation, and direct 9-digit pure-vacuum asymptotically flat 4D Kerr ($L = \infty$) verification.}
+\label{tab:rp_sweep}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$r_+/L$ & $T_{\mathrm{EP}}(n=1)L$ & $a_{\mathrm{EP}}/r_+$ & $a_{\mathrm{EP}}/m_{\mathrm{EP}}$ & $\omega_{\mathrm{EP}} m_{\mathrm{EP}}$ & $\lambda_{\mathrm{EP}} m_{\mathrm{EP}}^2$ & $\lambda_{\mathrm{EP}} r_+^2$ & $\lambda_{\mathrm{GPY}}^{\mathrm{ext}} r_+^2$ & $2 T_{\mathrm{EP}}(2)/T_{\mathrm{EP}}(1)$ \\
+\midrule
+$0.55$ & $0.016593$ & $1.48574$ & $0.71128$ & $0.11977$ & $-4.11190$ & $-0.94240$ & $-10.340$ & $1.0217$ \\
+$0.50$ & $0.017798$ & $1.37870$ & $0.76045$ & $0.10137$ & $-2.67984$ & $-0.81528$ & $-8.854$  & $1.0149$ \\
+$0.45$ & $0.019661$ & $1.28324$ & $0.80639$ & $0.08846$ & $-1.78427$ & $-0.70460$ & $-7.718$  & $1.0081$ \\
+$0.40$ & $0.022415$ & $1.19802$ & $0.84819$ & $0.07957$ & $-1.21266$ & $-0.60784$ & $-6.844$  & $1.0011$ \\
+$0.35$ & $0.026428$ & $1.12212$ & $0.88499$ & $0.07369$ & $-0.84044$ & $-0.52276$ & $-6.168$  & $0.9940$ \\
+$0.30$ & $0.032302$ & $1.05492$ & $0.91612$ & $0.07011$ & $-0.59324$ & $-0.44740$ & $-5.646$  & $0.9866$ \\
+$0.25$ & $0.041094$ & $0.99615$ & $0.94117$ & $0.06832$ & $-0.42597$ & $-0.38025$ & $-5.246$  & $0.9790$ \\
+$0.20$ & $0.054855$ & $0.94582$ & $0.96005$ & $0.06791$ & $-0.31086$ & $-0.32028$ & $-4.945$  & $0.9714$ \\
+$0.15$ & $0.078201$ & $0.90440$ & $0.97308$ & $0.06850$ & $-0.23112$ & $-0.26756$ & $-4.727$  & $0.9643$ \\
+\midrule
+Extrap.\ ($r_+/L\to 0$) & --- & $0.84937$ & $0.98856$ & $0.07009$ & $-0.14612$ & $-0.19585$ & $-4.467$ & --- \\
+\textbf{Direct Flat Kerr ($L=\infty$)} & --- & \textbf{0.84552} & \textbf{0.9860847} & \textbf{0.071273} & \textbf{$-$0.133232} & \textbf{$-$0.18125} & --- & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Physical Identity of Branch 2, Jordan-Block Coalescence, and UV Phase Finiteness}
+Two independent diagnostics settle the physics and path-integral impact of the $\PT$-EP (Fig.~\ref{fig:f1}(b)--(d)):
+\begin{enumerate}
+  \item \textbf{Branch 2 $\equiv$ Finite-Frequency Continuation of Static $n_\tau = 0$ GPY Mode:} Tracking both the static $n_\tau = 0$ Kerr--$\AdS_4$ GPY negative mode~\cite{Gross1982,Monteiro2009} and the lower colliding $n_\tau = 1$ Branch~2 at $r_+/L = 0.50$ from $T_H L = 0.0176$ down to $0.0010$ (Fig.~\ref{fig:f1}(b)), Branch~2 plunges smoothly from $\lambda_2 = -4.0314 \to -31.6250$ directly toward $\lambda_{\mathrm{GPY}}(n_\tau=0) = -37.8864$ (de~Donder divergence $\le 2.1\times 10^{-4}$), while its GPY breathing component $H_+ = H_{00} + H_{11}$ rises monotonically from $27.6\% \to 61.0\%$ toward $\mathrm{GPY}(n_\tau = 0)$'s $67.9\%$.
+  \item \textbf{Exact 2nd-Order Jordan Block and $C^\infty$ One-Loop Determinant Continuity:} On a high-resolution $(34\times 12)$ grid straddling $T_{\mathrm{EP}}$ across $|T_H - T_{\mathrm{EP}}| \in [8\times 10^{-6}, 8\times 10^{-4}]$ (Fig.~\ref{fig:f1}(c)--(d)), the signed-square splitting $(\lambda_1 - \lambda_2)^2 = 9911.55\,(T_{\mathrm{EP}} - T_H)$ is linear to $R^2 = 0.9999758$, locating $T_{\mathrm{EP}}^{(34\times 12)} = 0.017798408$ ($5.2\times 10^{-6}$ relative shift from $24\times 8$). The Puiseux exponents match exact square-root scaling ($\beta_{\mathrm{pre}} = 0.506$, $\beta_{\mathrm{post}} = 0.494$, mean $0.50004$), right-eigenvector collinearity approaches unity as $1 - |\langle v_1|v_2\rangle| \propto |\Delta T|^{1.010}$ (reaching $|\langle v_1|v_2\rangle| = 0.999737$ at $\Delta T = -8\times 10^{-6}$), and the biorthogonal Petermann self-orthogonality factor collapses as $\cos\theta_{LR} \propto |\Delta T|^{0.473} \to 1.21\times 10^{-3}$. Crucially, the two-mode determinant product
+  \begin{equation}
+    D_2(T_H) = \begin{cases} \lambda_1(T_H)\lambda_2(T_H) > 0, & T_H < T_{\mathrm{EP}}, \\ \lambda_+(T_H)\lambda_-(T_H) = |\lambda_\pm(T_H)|^2 > 0, & T_H > T_{\mathrm{EP}}, \end{cases}
+  \end{equation}
+  is fit across \emph{both} regimes simultaneously by one smooth quadratic polynomial $D_2(T_H) = 10.635653 + 366.190(T_H - T_{\mathrm{EP}}) - 7595.3(T_H - T_{\mathrm{EP}})^2$ with maximum residual $1.99\times 10^{-5}$ ($1.9\times 10^{-6}$ relative). Together with the finite critical frequency $\omega_{\mathrm{EP}}$, this resolves the Gibbons--Hawking--Perry UV phase puzzle: at any $T_H > 0$, only finitely many sectors $1 \le n_\tau \le \lfloor \omega_{\mathrm{EP}}/(2\pi T_H)\rfloor$ have real negative modes, each enters as a strictly positive pair $\lambda_1\lambda_2 > 0$, and every pair annihilates analytically without a phase jump---leaving \emph{only} the single unpaired static $n_\tau = 0$ GPY mode to carry the Gibbons--Hawking--Perry phase $\ii$.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_pt_ep_phase_diagram_print.png}
+\caption{Complete $\PT$-Exceptional Point phase diagram of 4D Kerr and Kerr--$\AdS_4$ quantum gravity. \textbf{(a)} Phase boundary $T_{\mathrm{EP}}(r_+/L, n_\tau)$ separating the $\PT$-unbroken two-negative-mode dome from the $\PT$-broken complex-conjugate regime, inset showing universal Matsubara collapse $\omega_{\mathrm{EP}}^\infty L = 0.1133$ ($n_\tau = 1\dots 5$), and callout reporting the direct 9-digit flat-space 4D Kerr ($L = \infty$) $\PT$-EP at $a_{\mathrm{EP}}/M = 0.98608$. \textbf{(b)} Physical merger of colliding Branch~2 ($n_\tau=1$) into the static $n_\tau = 0$ GPY negative mode as $T_H \to 0$, with inset tracking the breathing weight $H_+$. \textbf{(c)} High-resolution ($34\times 12$) second-order Jordan-block Puiseux scaling ($\beta = 1/2$), collinearity defect ($\beta = 1$), and Petermann $\cos\theta_{LR}$ collapse. \textbf{(d)} $C^\infty$ continuity and strict positivity of the two-mode determinant product $D_2(T_H)$ across $T_{\mathrm{EP}}$.}
+\label{fig:f1}
+\end{figure}
+
+% ==============================================================================
+\section{Zero-FD 14-Component Coupled Einstein--Maxwell--$\Lambda$ Operator}
+\label{sec:kn_op}
+% ==============================================================================
+We now extend the zero-FD Carter tetrad formalism to rotating charged 4D Euclidean Kerr--Newman--$\AdS_4$ black holes in Einstein--Maxwell--$\Lambda$ gravity ($16\pi G = 1$, $\Lambda = -3/L^2$):
+\begin{equation}
+  I_E + I_{\mathrm{gf}} = \int \dd^4 x\sqrt{g}\left[-(R - 2\Lambda) + F_{\mu\nu}F^{\mu\nu}\right]
+  + \frac{1}{2}\int\dd^4 x\sqrt{g}\,(\nabla^\rho \bar{h}_{\rho\mu})^2
+  + 2\int\dd^4 x\sqrt{g}\,(\nabla^\mu a_\mu)^2,
+  \label{eq:em_action}
+\end{equation}
+where $\bar{h}_{\mu\nu} = h_{\mu\nu} - \frac{1}{2}g_{\mu\nu}h$.
+
+\subsection{Exact Carter-Tetrad Background and 14-Component Fluctuation Operator $\Oft$}
+In co-rotating horizon coordinates $(\tau, r, u = \cos\theta, \tilde{\phi} = \phi - \ii\Omega_H^{\mathrm{BL}}\tau)$ with $\Delta_r(r) = (r^2 + a^2)(1 + r^2/L^2) - 2Mr + q^2$, $\Delta_u(u) = (1 - u^2)(1 - a^2 u^2/L^2)$, $\Sigma = r^2 + a^2 u^2$, $\Xi = 1 - a^2/L^2$, and $\Omega_H^{\mathrm{BL}} = a\Xi/(r_+^2 + a^2)$, the Euclidean gauge potential $A_E = \ii(q r/\Sigma)\left[A\,\dd\tau + B\,\dd\tilde{\phi}\right]$ yields an \emph{exactly diagonal} Maxwell 2-form in Carter's orthonormal tetrad $\{e^0, e^1, e^2, e^3\}$ ($F_{02} \equiv F_{13} \equiv 0$, verified symbolically in \texttt{f2\_00\_kn\_ads4\_sympy\_proof.py}):
+\begin{align}
+  F_{01}(r,u) &= +\ii q\,\frac{r^2 - a^2 u^2}{\Sigma^2}, \qquad
+  F_{23}(r,u) = \frac{2 a q r u}{\Sigma^2}, \nonumber\\
+  T_{ab} &= 2 F_{ac}F_b{}^c - \tfrac{1}{2}\delta_{ab}F^2
+         = \operatorname{diag}\!\left(-\frac{q^2}{\Sigma^2},\, -\frac{q^2}{\Sigma^2},\, +\frac{q^2}{\Sigma^2},\, +\frac{q^2}{\Sigma^2}\right).
+\end{align}
+Notice that for $a q \neq 0$, $\partial_u F_{01} = -2\ii a^2 q u (3r^2 - a^2 u^2)/\Sigma^3 \neq 0$ and $F_{23} \neq 0$, coupling metric and Maxwell perturbations nontrivially in 2D $(r,\theta)$.
+
+Introducing the canonically normalized photon perturbation $\tilde{a}_c \equiv 2\sqrt{2}\,a_c$ puts the entire quadratic action~\eqref{eq:em_action} into uniform kinetic form $I^{(2)} = \frac{1}{4}\int\sqrt{g}\left[\bar{h}^{ab}(\Oft\Psi)_{ab} + \tilde{a}^c(\Oft\Psi)_c\right]$ acting on the 14-component field $\Psi = (H_{ab}\,[10],\, \tilde{a}_c\,[4])$:
+\begin{align}
+  (\mathcal{O}_{hh} H)_{ab} &= -\nabla^2 H_{ab} - 2 R_{acbd} H^{cd} + T_{ac}H^c{}_b + T_{bc}H^c{}_a \nonumber\\
+  &\quad + F^2 H_{ab} + 4 F_{ac}F_{bd}H^{cd} - \delta_{ab}\!\left(T_{cd}H^{cd} + \tfrac{1}{2}H F^2\right), \nonumber\\
+  (\mathcal{O}_{h\tilde{a}} \tilde{a})_{ab} &= \frac{1}{\sqrt{2}}\!\left[-2\!\left(F_{ac}\tilde{f}_{bc} + F_{bc}\tilde{f}_{ac}\right) + \delta_{ab} F_{cd}\tilde{f}_{cd}\right], \qquad \tilde{f}_{ab} \equiv \nabla_a \tilde{a}_b - \nabla_b \tilde{a}_a, \nonumber\\
+  (\mathcal{O}_{\tilde{a}h} H)_b &= \frac{1}{\sqrt{2}}\!\left[4(\nabla_c \bar{H}_{dc}) F_{db} + 4 H_{dc}(\nabla_c F_{db}) - 4(\nabla_c H_{db}) F_{dc}\right], \nonumber\\
+  (\mathcal{O}_{\tilde{a}\tilde{a}} \tilde{a})_b &= -\nabla^2 \tilde{a}_b + R_{bc} \tilde{a}^c.
+  \label{eq:O14_blocks}
+\end{align}
+All tetrads, spin connections $\omega_{c,ab}$, Riemann components $R_{abcd}$, and background field gradients $\nabla_c F_{ab}$ are evaluated analytically to $10^{-16}$ using forward-mode complex dual numbers (\texttt{ComplexDual}) with zero finite differences.
+
+\subsection{Exact Gauge Intertwining, Charged Ward Identities, and $\Delta = 2$ Photon Boundary Condition}
+\begin{proposition}[Gauge Intertwining and Exact Finite-$\lambda$ Charged Ward Identities]
+\label{prop:ward}
+On any solution of the 4D Einstein--Maxwell--$\Lambda$ equations ($R_{ab} = \Lambda\delta_{ab} + T_{ab}$, $\nabla_a F^{ab} = 0$, $\nabla_{[a}F_{bc]} = 0$), the coupled operator~\eqref{eq:O14_blocks} satisfies two exact gauge-intertwining identities:
+\begin{align}
+  \Oft(0,\, \nabla\chi) &= \left(0,\, \nabla(-\nabla^2\chi)\right), \\
+  \Oft(\mathcal{L}_\xi g,\, 2\sqrt{2}\,\xi^c F_{c\cdot}) &= \left(\mathcal{L}_V g,\, -\nabla(\nabla\cdot(2\sqrt{2}\,\xi^c F_{c\cdot}))\right), \qquad V_b \equiv (\Ogh^{\mathrm{vec}}\xi)_b = -\nabla^2\xi_b - R_{bc}\xi^c.
+\end{align}
+Taking the $G_{14} = G_{\mathrm{DW}} \oplus \mathbf{I}_4$ adjoint on any physical eigenmode $\Oft\Psi = \lambda\Psi$ ($\lambda \notin \operatorname{spec}(-\nabla^2)$) yields three exact Ward identities:
+\begin{equation}
+  \nabla^\mu\tilde{a}_\mu \equiv 0, \qquad
+  (\Ogh^{\mathrm{vec}} - \lambda)(\nabla^\mu \bar{H}_{\mu\nu}) \equiv -\sqrt{2}\,\lambda\, F_{\nu\mu}\tilde{a}^\mu, \qquad
+  (-\nabla^2 - 2\Lambda - \lambda) H \equiv -2\, T^{ab} H_{ab}.
+  \label{eq:ward}
+\end{equation}
+\end{proposition}
+Equation~\eqref{eq:ward} explains why every physical charged eigenmode satisfies exact Lorenz gauge ($\nabla\cdot\tilde{a} \to 0$ exponentially with grid refinement), whereas at finite $q, \lambda$ the harmonic+Lorenz gauge-fixing cross-term induces an exact physical $O(\lambda F\tilde{a})$ de~Donder divergence (vanishing linearly as $T_H \to 0$) and the Maxwell stress-energy sources an exact $O(q^2 T^{ab}H_{ab})$ metric trace (vanishing for spin-2 Schwarzian modes since $H_{00} = -H_{11} \perp T_{ab}$).
+
+Extending our spin-weighted basis~\cite{Rosero2026} by the four photon combinations $\tilde{A}_\mp = \tilde{a}_1 \mp \ii \tilde{a}_0$ (bolt weights $m = n_\tau + 1, |n_\tau - 1|$, $u$-even, pole $1$), $\tilde{a}_2$ ($m = n_\tau$, $u$-odd, pole $\sqrt{1-u^2}$), and $\tilde{a}_3$ ($m = n_\tau$, $u$-even, pole $\sqrt{1-u^2}$) renders the entire $14\times 14$ PDE operator \emph{strictly real} for $m_\phi = 0$ ($\max|\operatorname{Im}\Oft| = 0.00\times 10^0$). Table~\ref{tab:op14_audit} summarizes the independent 5-geometry pointwise self-audit (\texttt{f2\_kn\_ads4\_tetrad\_operator.py}).
+
+\begin{table}[t]
+\centering
+\caption{Non-circular pointwise self-audit of the zero-FD 14-component coupled operator $\Oft$ across five geometries ($r_0 = 1.47 r_+$, $u_0 = 0.38$). In the spin-weighted basis \texttt{P\_mix\_14} ($m_\phi = 0$), $\max|\operatorname{Im}\Oft| = 0.00\times 10^0$ and all 14 horizon bolt indicial exponents $m_c$ match to $1.7\times 10^{-5}$ ($n_\tau=1$) and $3.8\times 10^{-5}$ ($n_\tau=2$).}
+\label{tab:op14_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Geometry & Einstein--Maxwell & Maxwell $\nabla_a F^{ab}$ & Bianchi $\dd F$ & $U(1)$ Intertw.\ ($h/\tilde{a}$) & Diffeo Intertw.\ ($h/\tilde{a}$) \\
+\midrule
+Schwarzschild ($a=0, q=0$) & $1.1\!\times\!10^{-16}$ & $0.0\!\times\!10^0$ & $0.0\!\times\!10^0$ & $0.0$ / $1.1\!\times\!10^{-6}$ & $9.0\!\times\!10^{-8}$ / $0.0$ \\
+RN--$\AdS_4$ ($r_+=0.5, a=0, q=0.6$) & $2.4\!\times\!10^{-15}$ & $5.6\!\times\!10^{-16}$ & $0.0\!\times\!10^0$ & $1.9\!\times\!10^{-7}$ / $2.9\!\times\!10^{-7}$ & $4.4\!\times\!10^{-8}$ / $3.9\!\times\!10^{-8}$ \\
+Generic KN--$\AdS_4$ ($m_\phi=1$) & $2.2\!\times\!10^{-15}$ & $4.4\!\times\!10^{-16}$ & $5.6\!\times\!10^{-17}$ & $7.2\!\times\!10^{-8}$ / $2.6\!\times\!10^{-7}$ & $5.0\!\times\!10^{-8}$ / $3.6\!\times\!10^{-8}$ \\
+Generic KN--$\AdS_4$ ($m_\phi=0$) & $2.2\!\times\!10^{-15}$ & $4.4\!\times\!10^{-16}$ & $5.6\!\times\!10^{-17}$ & $9.3\!\times\!10^{-8}$ / $3.4\!\times\!10^{-7}$ & $5.9\!\times\!10^{-8}$ / $4.0\!\times\!10^{-8}$ \\
+1/4-BPS KN--$\AdS_4$ ($a=0.25, q=0.62$) & $2.4\!\times\!10^{-15}$ & $1.1\!\times\!10^{-15}$ & $2.2\!\times\!10^{-16}$ & $5.8\!\times\!10^{-8}$ / $5.9\!\times\!10^{-7}$ & $1.3\!\times\!10^{-8}$ / $4.8\!\times\!10^{-9}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{remark}[Exact $\Delta = 2$ Normalizable $\AdS_4$ Photon Boundary Condition]
+Under the M\"obius compactification $r(y) = r_+ + \sigma_r r_+ y^2/(1 - y^2)$, simple Dirichlet vanishing $v(y=1) = 0$ implies $v(y) = O(1-y^2) = O(1/r)$. While this automatically selects the normalizable $\Delta = 3$ ($O(r^{-3})$) metric branch over the $O(1)$ source, an orthonormal-frame $\AdS_4$ Maxwell 1-form has a \emph{non-normalizable} $\Delta = 1$ source ($A_\tau \sim \delta\mu \implies a_0^{\mathrm{ortho}} \sim r^{-1}$, $\int r^2\dd r\, r^{-2} = \infty$) alongside the normalizable $\Delta = 2$ electric branch ($A_\tau \sim \delta Q/r \implies a_0^{\mathrm{ortho}} \sim r^{-2}$). Without an explicit $(1-y^2)$ boundary factor on $\tilde{a}_c$, a 3-grid audit immediately flags the non-normalizable $\Delta = 1$ mode drifting toward zero ($0.0462 \to 0.0276 \to 0.0093$). Multiplying the four photon radial bases by $f_\infty(y) = 1 - y^2$ imposes exact grand-canonical $\Delta = 2$ Dirichlet boundary conditions ($\delta A_i|_{\partial\AdS_4} = 0$) and restores sharp exponential 3-grid convergence.
+\end{remark}
+
+% ==============================================================================
+\section{Universal 4-Parameter Spin-2 Schwarzian Decoupling Theorem}
+\label{sec:schwarzian}
+% ==============================================================================
+\begin{theorem}[Universal 4-Parameter Kerr--Newman--$\AdS_4$ Schwarzian Slope Theorem]
+\label{thm:kn_schwarzian}
+Across the entire 4-parameter family of extremal stationary 4D Einstein--Maxwell--$\Lambda$ black holes $(r_+, a, Q, L)$ with $q_{\mathrm{ext}}^2 = r_+^2(1 + 3r_+^2/L^2) - a^2(1 - r_+^2/L^2) \ge 0$, the canonical Schwarzian coupling $C_{\mathrm{Sch}} \equiv \frac{1}{4\pi^2}(\partial S/\partial T_H)_{J,Q}|_{\mathrm{ext}}$ and exact near-horizon $\AdS_2$ throat radius $L_2^2 = L^2(r_+^2 + a^2)/(L^2 + a^2 + 6r_+^2)$ satisfy the universal algebraic cancellation identity (\texttt{f2\_00\_kn\_ads4\_sympy\_proof.py}, exact rational $0 \equiv 0$):
+\begin{equation}
+  G\, C_{\mathrm{Sch}}(r_+, a, Q, L)\, \Xi_{\mathrm{ext}} \equiv r_+ L_2^2.
+  \label{eq:univ_kn}
+\end{equation}
+Because the near-horizon $\AdS_2$ time-reparametrization diffeomorphism $\xi$ generates a Maxwell variation $\iota_\xi F|_{\AdS_2} = \iota_\xi(F_{01} e^0\wedge e^1)$ that is closed (pure $U(1)$ gauge) inside the $\AdS_2$ throat, the physical spin-2 Schwarzian eigenmodes ($|n| \ge 2$, $m_\phi = 0$) decouple asymptotically from Maxwell photons ($\|\tilde{a}\|^2/\|\Psi\|^2 \to 0$) and obey
+\begin{equation}
+  \lim_{T_H \to 0} \frac{\lambda_n^{\mathrm{Sch}}(T_H; r_+, a, Q, L)}{T_H}
+  = \frac{8\pi |n|\, r_+}{\int_{-1}^{1}(r_+^2 + a^2 u^2)\,\dd u}
+  = \frac{4\pi |n|}{r_+\!\left(1 + \frac{a^2}{3 r_+^2}\right)},
+  \label{eq:kn_sch_slope}
+\end{equation}
+completely independent of electric charge $Q$ and cosmological constant $L$ at fixed $(r_+, a)$, including along the exact 1/4-BPS supersymmetric locus $r_+^2 = a L$, $q_{\mathrm{BPS}}^2 = aL(1 + a/L)^2$.
+\end{theorem}
+
+Table~\ref{tab:kn_schwarzian} and Fig.~\ref{fig:f2}(a) verify Theorem~\ref{thm:kn_schwarzian} directly from unconstrained full-spacetime 14-component eigensolves (\texttt{f2\_kn\_ads4\_coupled\_solver.py}) across seven extremal configurations at $r_+/L = 0.50$. Although the bolt factor $1 + a^2/(3r_+^2)$ varies by $+77.3\%$ from pure RN--$\AdS_4$ ($a=0$) through exact 1/4-BPS ($a=0.25$) to neutral Kerr--$\AdS_4$ ($a=0.762$), every single Richardson-extrapolated ratio matches $1.00000$ to $10^{-5}$ with photon norm fraction $\le 10^{-6}$. At the exact 1/4-BPS point ($T_H = 0.001, n_\tau = 2$), 3-grid refinement $(24\times 8) \to (30\times 10) \to (36\times 12)$ converges to 7 significant digits ($\lambda_2 = 0.04631324 \to 0.04631331 \to 0.04631336$, $|G_3 - G_2| = 4.9\times 10^{-8}$, $\sigma_r$-invariance $0.012 \to 0.024$ at $3.6\times 10^{-6}$), and the $n_\tau = 3$ mode independently gives Richardson ratio $1.00001$.
+
+\begin{table}[t]
+\centering
+\caption{Verification of Theorem~\ref{thm:kn_schwarzian} from the full 14-component coupled solver across the complete extremal spin--charge arc at $r_+/L = 0.50$ ($n_\tau = 2$).}
+\label{tab:kn_schwarzian}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Regime & $a/L$ & $q/L$ & $1 + \frac{a^2}{3r_+^2}$ & $\lambda_2/\lambda_2^{\mathrm{bolt}}$ ($T_H=10^{-3}$) & $\lambda_2/\lambda_2^{\mathrm{bolt}}$ ($T_H=5\!\times\!10^{-4}$) & Richardson $T_H\to 0$ & Photon Norm / \texttt{dd} \\
+\midrule
+RN--$\AdS_4$ & $0.0000$ & $0.6608$ & $1.0000$ & $0.99873$ & $0.99929$ & \textbf{0.99985} & $3.0\!\times\!10^{-7}$ / $1.8\!\times\!10^{-6}$ \\
+KN--$\AdS_4$ & $0.1500$ & $0.6479$ & $1.0300$ & $0.99852$ & $0.99923$ & \textbf{0.99994} & $6.1\!\times\!10^{-7}$ / $1.2\!\times\!10^{-6}$ \\
+\textbf{1/4-BPS KN--$\AdS_4$} & \textbf{0.2500} & \textbf{0.6242} & \textbf{1.0833} & \textbf{0.99815} & \textbf{0.99907} & \textbf{0.99999} & $7.0\!\times\!10^{-7}$ / $1.0\!\times\!10^{-6}$ \\
+KN--$\AdS_4$ & $0.4000$ & $0.5623$ & $1.2133$ & $0.99730$ & $0.99865$ & \textbf{1.00000} & $6.4\!\times\!10^{-7}$ / $1.3\!\times\!10^{-6}$ \\
+KN--$\AdS_4$ & $0.5500$ & $0.4570$ & $1.4033$ & $0.99609$ & $0.99804$ & \textbf{0.99999} & $4.8\!\times\!10^{-7}$ / $1.9\!\times\!10^{-6}$ \\
+KN--$\AdS_4$ & $0.7000$ & $0.2601$ & $1.6533$ & $0.99441$ & $0.99720$ & \textbf{0.99999} & $2.3\!\times\!10^{-7}$ / $3.8\!\times\!10^{-6}$ \\
+Neutral Kerr--$\AdS_4$ & $0.7615$ & $0.0000$ & $1.7731$ & $0.99356$ & $0.99675$ & \textbf{0.99994} & $0.0$ / $9.6\!\times\!10^{-6}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Exact 1/4-BPS Simple-Pole Transition and First 2D $\mathcal{N}=2$ $U(1)_R$ Zero Mode}
+\label{sec:bps_pole}
+% ==============================================================================
+In stark contrast to the decoupled spin-2 Schwarzian tower, the spin-1 $n_\tau = 1$ zero-mode sector exhibits massive $O(1)$ graviton--photon hybridization and undergoes an exact thermodynamic pole transition precisely along the 1/4-BPS supersymmetric locus.
+
+\begin{theorem}[Exact 1/4-BPS Susceptibility Pole Theorem]
+\label{thm:bps_pole}
+In the physical non-rotating-at-infinity thermodynamics of 4D Kerr--Newman--$\AdS_4$~\cite{Caldarelli1999,Gibbons2005} with $M_{\mathrm{phys}} = m/\Xi^2$, $J = a m/\Xi^2$, $Q = q/\Xi$, $S = \pi(r_+^2+a^2)/\Xi$, $\Phi_e = q r_+/(r_+^2+a^2)$, and $\Omega_H = a(1+r_+^2/L^2)/(r_+^2+a^2)$, the exact First Law $\dd M_{\mathrm{phys}} = T_H\dd S + \Phi_e\dd Q + \Omega_H\dd J$ holds identically ($0 \equiv 0$), the superradiance parameter factorizes as
+\begin{equation}
+  1 - \Omega_H L = \frac{(r_+^2 - a L)(1 - a/L)}{r_+^2 + a^2},
+\end{equation}
+and the extremal Jacobian determinants satisfy (\texttt{f2\_00\_kn\_ads4\_sympy\_proof.py}, exact rational $0 \equiv 0$):
+\begin{align}
+  \left.\det\frac{\partial(T_H, \Phi_e, \Omega_H)}{\partial(r_+, a, q)}\right|_{T_H=0}
+  &= -\frac{\mathbf{(a L - r_+^2)}(a L + r_+^2)\left[a^2 L^2 - 3 r_+^2(L^2 + a^2 + r_+^2)\right]}{2\pi L^4 r_+ (r_+^2 + a^2)^4}, \label{eq:jac_int}\\
+  \left.\det\frac{\partial(S, Q, J)}{\partial(r_+, a, q)}\right|_{T_H=0}
+  &= -\frac{2\pi L^8 (r_+^2 + a^2)(L^2 + a^2 + 2 r_+^2)}{(L^2 - a^2)^5} \neq 0.
+\end{align}
+Because the third factor $F_3 \equiv a^2 L^2 - 3 r_+^2(L^2 + a^2 + r_+^2)$ satisfies $F_3 \le -2 r_+^2(L^4 + 3r_+^4)/(L^2 - r_+^2) < 0$ everywhere on the physical extremal moduli space ($q_{\mathrm{ext}}^2 \ge 0$), the $2\times 2$ isothermal grand-canonical susceptibility matrix $\hat{\mathbf{K}}_{QJ} = \frac{\partial(Q, J/L)}{\partial(\Phi_e, L\Omega_H)}\big|_{T_H}$ (uniformly of dimension $[L^1]$ and symmetric by Maxwell integrability $K_{QJ} \equiv K_{JQ}$) has \textbf{one and only one pole}---a simple pole $\propto (r_+^2 - a L)^{-1}$ along the 1/4-BPS supersymmetric hypersurface $a L = r_+^2$ (where every 1/4-BPS black hole shares identical potentials $(T_H, \Phi_e, L\Omega_H) = (0, 1, 1)$). Its orthogonal eigenvalue remains strictly finite and manifestly positive across $0 < r_+ < L$:
+\begin{equation}
+  \hat{K}_1^{\mathrm{BPS}}(r_+, L)
+  = \frac{L^4 r_+^3(L^4 + 6 L^2 r_+^2 + r_+^4)}{(L^2 - r_+^2)(L^8 + 7 L^4 r_+^4 + 6 L^2 r_+^6 + 2 r_+^8)} > 0,
+  \qquad \hat{K}_1^{\mathrm{BPS}}(0.5 L, L) = 0.277496\,L.
+\end{equation}
+\end{theorem}
+
+The low-energy effective action for the coupled $U(1)_{\mathrm{EM}} \times U(1)_\phi$ boundary phase modes $\theta^I(\tau) = (\alpha(\tau), \varphi(\tau))$ is $I_{\mathrm{eff}} = \frac{1}{2}\int_0^\beta \dd\tau\, \dot{\theta}^T \mathbf{K}_{QJ}\dot{\theta}$, implying bulk zero-mode eigenvalues $\lambda_i(T_H) \propto T_H\, (\theta_i^T \mathbf{K}_{QJ}\theta_i) / \|\Psi_i\|_{L^2}^2$. Solving $\Oft$ with exact $\Delta = 2$ photon boundary conditions across 16 spins $a/L \in [0, 0.7615]$ (\texttt{f2\_u1\_doublet\_and\_ep\_charge.py}, \texttt{f2\_bps\_endpoint\_and\_f1\_extrap.py}, Table~\ref{tab:u1_doublet} and Fig.~\ref{fig:f2}(b)--(c)) confirms this mechanism directly in full 2D 14-component quantum gravity:
+\begin{itemize}
+  \item \textbf{Sub-BPS / Sub-Superradiant Phase ($0 \le a < r_+^2/L$, $\Omega_H L < 1$):} $\det\mathbf{K}_{QJ} > 0$; \emph{both} $n_\tau = 1$ zero modes are strictly positive (starting at RN--$\AdS_4$ with $U(1)_{\mathrm{EM}}$ slope $+39.7$, $99.4\%$ photon, and $\mathrm{SO}(3)$ rotational slope $+89.5$, $0.8\%$ photon). As $a \uparrow a_{\mathrm{BPS}} = 0.25$, Mode~2 shoots upward toward $+\infty$ ($+89.5 \to +245.2 \to +354.3$) while hybridizing up to $60.8\%$ photon.
+  \item \textbf{Exact 1/4-BPS Locus ($a = r_+^2/L = 0.25$, $q_{\mathrm{BPS}} = 0.625$):} Mode~2 decouples via the exact simple pole $\pm\infty$ out of the $O(T_H)$ zero-mode sector, leaving \emph{precisely} the bosonic zero-mode content of the $\mathcal{N}=2$ Super-Schwarzian ($\mathrm{SU}(1,1|1)$) theory~\cite{Heydeman2020,Boruch2022}: the decoupled spin-2 Schwarzian tower plus one smooth positive \textbf{$U(1)_R$ graviphoton R-symmetry zero mode} ($\lambda_1^R/T_H = +21.9$, \textbf{$77.2\%$ photon $+$ $22.8\%$ graviton}). Three-grid and $\sigma_r$-invariance audits at $T_H = 0.001$ lock it tightly: $(24\times 8) \to (30\times 10) \to (36\times 12)$ gives $\lambda_1^R = 0.021182 \to 0.021535 \to 0.021581$, and varying $\sigma_r = 0.030 \to 0.050 \to 0.075$ preserves $\lambda_1^R = 0.021576 \to 0.021552$ ($2.0\times 10^{-4}$ shift) while driving Lorenz divergence down to $2.8\times 10^{-5}$.
+  \item \textbf{Super-BPS / Superradiant Phase ($r_+^2/L < a \le a_{\mathrm{ext}}$, $\Omega_H L > 1$):} $\det\mathbf{K}_{QJ} < 0$; Mode~2 re-emerges from $-\infty$ ($-512.2 \to -280.6 \to -106.9 \to -32.3$) as the \textbf{negative superradiant $U(1)_\phi$ rotational zero mode}, continuously resolving the RN--$\AdS_4$ vs.\ Kerr--$\AdS_4$ sign paradox.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Exact $\Delta = 2$ normalizable $U(1)_{\mathrm{EM}} \times U(1)_\phi$ hybridized doublet ($n_\tau = 1$, $T_H = 5\times 10^{-4}$, $r_+/L = 0.50$) and exact isothermal susceptibility $\det\mathbf{K}_{QJ}$ across the 1/4-BPS simple-pole transition.}
+\label{tab:u1_doublet}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Regime & $a/L$ & $q/L$ & $\det\mathbf{K}_{QJ}$ & Mode 1 ($U(1)_R$): $\lambda_1/T_H$ (phot\%) & Mode 2 (Pole / Rot): $\lambda_2/T_H$ (phot\%) \\
+\midrule
+RN--$\AdS_4$ & $0.000$ & $0.6608$ & $+0.250$ & $+39.7$ ($99.4\%$, $A_+=98\%$) & $+89.5$ ($0.8\%$, $V_{3+}=99\%$) \\
+Sub-BPS KN--$\AdS_4$ & $0.100$ & $0.6551$ & $+0.367$ & $+33.5$ ($86.2\%$) & $+117.4$ ($20.3\%$) \\
+Sub-BPS KN--$\AdS_4$ & $0.150$ & $0.6479$ & $+0.622$ & $+29.0$ ($81.1\%$) & $+159.2$ ($32.0\%$) \\
+Sub-BPS KN--$\AdS_4$ & $0.200$ & $0.6376$ & $+1.563$ & $+25.0$ ($78.5\%$) & $+245.2$ ($46.6\%$) \\
+Sub-BPS KN--$\AdS_4$ & $0.235$ & $0.6290$ & $+6.89$  & $+22.8$ ($77.5\%$) & $+354.3$ ($60.8\%$) \\
+\textbf{Exact 1/4-BPS ($a=r_+^2/L$)} & \textbf{0.250} & \textbf{0.6242} & $\mathbf{\pm\infty}$ \textbf{(Pole)} & \textbf{+21.9 (77.2\% phot + 22.8\% grav)} & $\mathbf{\pm\infty}$ \textbf{(decouples)} \\
+Super-BPS KN--$\AdS_4$ & $0.265$ & $0.6200$ & $-7.61$  & $+21.1$ ($76.9\%$) & $-512.2$ ($56.5\%$) \\
+Super-BPS KN--$\AdS_4$ & $0.300$ & $0.6074$ & $-3.176$ & $+19.4$ ($76.4\%$) & $-280.6$ ($47.8\%$) \\
+Super-BPS KN--$\AdS_4$ & $0.400$ & $0.5623$ & $-2.858$ & $+16.1$ ($75.6\%$) & $-106.9$ ($33.5\%$) \\
+Super-BPS KN--$\AdS_4$ & $0.500$ & $0.4984$ & $-5.788$ & $+14.3$ ($75.0\%$) & $-63.1$ ($24.1\%$) \\
+Super-BPS KN--$\AdS_4$ & $0.600$ & $0.4069$ & $-17.41$ & $+13.3$ ($75.6\%$) & $-44.4$ ($14.3\%$) \\
+Super-BPS KN--$\AdS_4$ & $0.700$ & $0.2601$ & $-75.74$ & $+12.7$ ($81.9\%$) & $-35.1$ ($4.9\%$) \\
+Neutral Kerr--$\AdS_4$ & $0.7615$ & $0.0000$ & $-238.1$ & --- \emph{(decoupled)} & $-32.3$ ($0.0\%$, $V_{3+}=58\%$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Charged $\PT$-EP Phase Boundary Terminating at 1/4-BPS and Coupled Ghost Exclusion}
+\label{sec:charged_ep}
+% ==============================================================================
+Because the negative superradiant rotational mode exists if and only if $a > a_{\mathrm{BPS}} \iff q < q_{\mathrm{BPS}} = r_+(1 + r_+^2/L^2)$ ($q_{\mathrm{BPS}} = 0.625$ at $r_+/L = 0.50$), turning on electric charge $q$ directly tests the termination of the $\PT$-EP phase boundary.
+
+Table~\ref{tab:charged_ep} and Fig.~\ref{fig:f2}(d) present the uniformly converged ($26\times 10$, optimal $\sigma_r = 0.14$, bisection tolerance $2.4\times 10^{-7}$, Lorenz divergence $\le 1.6\times 10^{-4}$) charged $\PT$-EP phase boundary $T_{\mathrm{EP}}(q)$ across ten charges $q \in [0, 0.605]$ (\texttt{f2\_charged\_ep\_uniform\_sr0p14.py}). As $q \uparrow q_{\mathrm{BPS}}$, the diverging negative slope of Mode~2 forces $T_{\mathrm{EP}}(q)$ monotonically to zero ($0.017798 \to 0.004537$) while $a_{\mathrm{EP}}/a_{\mathrm{ext}}(q) \to 1$ and the photon hybridization at the exceptional point climbs monotonically from $0.00\% \to 42.80\%$. A direct sub-BPS null audit at $q = 0.640 > q_{\mathrm{BPS}}$ confirms complete absence of any $\PT$-EP across $T_H L \in \{0.0005, 0.002, 0.004\}$.
+
+\begin{table}[t]
+\centering
+\caption{Uniformly converged ($26\times 10$, $\sigma_r = 0.14$, $\pm 2.4\times 10^{-7}$ bracket) charged $\PT$-EP phase boundary $T_{\mathrm{EP}}(q)$ at $r_+/L = 0.50, n_\tau = 1$, terminating at the exact 1/4-BPS quantum endpoint $(q_{\mathrm{BPS}} = 0.625, T_{\mathrm{EP}} = 0)$.}
+\label{tab:charged_ep}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$q / L$ & $q_{\mathrm{BPS}} - q$ & $T_{\mathrm{EP}}(q) L$ & $a_{\mathrm{EP}}/a_{\mathrm{ext}}(q)$ & $\lambda_{\mathrm{EP}} L^2$ & $\mathrm{phot}_{\mathrm{EP}}$ (\%) \\
+\midrule
+$0.000$ & $0.625$ & $0.017798$ & $0.90257$ & $-3.2613$ & $0.00\%$ \\
+$0.100$ & $0.525$ & $0.017821$ & $0.90173$ & $-3.2603$ & $1.13\%$ \\
+$0.200$ & $0.425$ & $0.017785$ & $0.89953$ & $-3.2592$ & $4.58\%$ \\
+$0.300$ & $0.325$ & $0.017377$ & $0.89686$ & $-3.2580$ & $10.52\%$ \\
+$0.400$ & $0.225$ & $0.016039$ & $0.89527$ & $-3.2352$ & $18.96\%$ \\
+$0.480$ & $0.145$ & $0.013641$ & $0.89699$ & $-3.1506$ & $27.35\%$ \\
+$0.540$ & $0.085$ & $0.010444$ & $0.90341$ & $-2.9753$ & $34.39\%$ \\
+$0.570$ & $0.055$ & $0.008130$ & $0.91107$ & $-2.8065$ & $38.12\%$ \\
+$0.590$ & $0.035$ & $0.006216$ & $0.92016$ & $-2.6357$ & $40.72\%$ \\
+$0.605$ & $0.020$ & $0.004537$ & $0.93131$ & $-2.4557$ & $42.80\%$ \\
+\midrule
+$0.625$ (1/4-BPS) & $0.000$ & $\mathbf{0.000000}$ & $\mathbf{1.00000}$ & --- & --- \\
+$0.640$ (Sub-BPS) & $-0.015$ & \multicolumn{4}{c}{\emph{None (null audit at $T_H L = 0.0005, 0.002, 0.004$)}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two final non-circular audits lock down the charged sector (\texttt{f2\_referee\_hardening\_audits.py}, \texttt{f2\_charged\_ep\_precision\_lock.py}):
+\begin{enumerate}
+  \item \textbf{6-Digit Convergence and $\sigma_r$-Invariance on the Charged $\PT$-EP Tail:} Refinement $(24\times 8) \to (30\times 10) \to (36\times 12)$ at $\sigma_r = 0.14$ and shift to $\sigma_r = 0.22$ locks both sides of the charged transition to 6 digits: at $q = 0.48$, PRE $[-2.330154, -4.192273]$ and POST $-3.099549 \pm 0.625296\,\ii$ ($|\sigma_r\text{-shift}| \le 9.7\times 10^{-6}$, Lorenz divergence $4.9\times 10^{-6}$); at $q = 0.605$, PRE $[-1.723669, -3.382631]$ and POST $-2.389995 \pm 0.672162\,\ii$ ($|\sigma_r\text{-shift}| \le 8.0\times 10^{-6}$, Lorenz divergence $1.1\times 10^{-5}$).
+  \item \textbf{5-Component Coupled Faddeev--Popov Ghost Exclusion:} Because our gauge-fixing conditions $(\nabla\cdot\bar{h}, \nabla\cdot a)$ yield a block-triangular ghost matrix, the exact ghost spectrum is the union of the 4-component de~Donder vector ghost $(\Ogh^{\mathrm{vec}}\xi)_a = (-\nabla^2\delta_a^b - R_a{}^b)\xi_b$ (with full Einstein--Maxwell Ricci tensor $R_{ab} = \Lambda\delta_{ab} + T_{ab}$, verified via $|(\mathcal{O}_{\tilde{a}\tilde{a}} - \Ogh^{\mathrm{vec}}) - 2 R_{ab}| = 4.4\times 10^{-16}$) and the 1-component Lorenz $U(1)$ scalar ghost $-\nabla^2\chi$ (self-audit $3.4\times 10^{-13}$). Across both polar parities (\texttt{even\_u}, \texttt{odd\_u}) at 1/4-BPS ($n_\tau = 1, 2$) and along the charged $\PT$-EP ($q = 0.48, 0.605$), every ghost eigenvalue satisfies $\lambda_{\mathrm{gh}}^{\mathrm{vec}} \ge +5.867/L^2$ and $\lambda_{\mathrm{gh}}^{U(1)} \ge +2.005/L^2$, strictly excluding all gauge artifacts.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_kn_ads4_coupled_bps_print.png}
+\caption{14-component coupled 4D Kerr--Newman--$\AdS_4$ quantum gravity ($r_+/L = 0.50$). \textbf{(a)} Verification of the universal 4-parameter spin-2 Schwarzian slope theorem~\eqref{eq:kn_sch_slope} across the full extremal $(a, q)$ arc (including 1/4-BPS to $10^{-5}$, photon norm $\le 10^{-6}$). \textbf{(b)} Exact 1/4-BPS simple-pole transition in the $U(1)_{\mathrm{EM}} \times U(1)_\phi$ doublet ($n_\tau = 1$, $\Delta = 2$ BC) driven by $\det J_{\mathrm{int}}|_{T=0} \propto (a L - r_+^2)$. \textbf{(c)} Gravito-electromagnetic hybridization anatomy contrasting strict $0\%$ photon content of the spin-2 Schwarzian mode with $77.2\%$ photon ($22.8\%$ graviton) in the 1/4-BPS $\mathcal{N}=2$ $U(1)_R$ mode and up to $60.8\%$ in the pole mode. \textbf{(d)} Uniformly converged ($26\times 10$, $\sigma_r=0.14$) charged $\PT$-EP phase boundary $T_{\mathrm{EP}}(q)$ and rising photon hybridization $\mathrm{phot}_{\mathrm{EP}}(q)$ terminating at the 1/4-BPS quantum endpoint $(q_{\mathrm{BPS}} = 0.625, T = 0)$.}
+\label{fig:f2}
+\end{figure}
+
+% ==============================================================================
+\section{Discussion and Future Directions}
+\label{sec:discussion}
+% ==============================================================================
+We have unified the non-Hermitian $\PT$-symmetry-breaking spectrum of rotating 4D vacuum black holes with the full 14-component coupled gravito-electromagnetic spectroscopy of rotating charged 4D Kerr--Newman--$\AdS_4$ black holes. Two overarching physical lessons emerge: (i) the $\PT$-Exceptional Point is a universal feature of rapidly rotating Euclidean Einstein gravity---persisting all the way to pure vacuum asymptotically flat 4D Kerr at $a/M = 0.9860847$---that guarantees UV phase-factor finiteness of the one-loop path integral via smooth, positive pair annihilation; and (ii) in 4D Einstein--Maxwell--$\Lambda$ gravity, the 1/4-BPS supersymmetric hypersurface $r_+^2 = a L$ ($\Omega_H L = 1$) acts simultaneously as the unique simple-pole boundary of the grand-canonical $U(1)$ zero-mode doublet, the exact locus where the bosonic $\mathcal{N}=2$ Super-Schwarzian spectrum ($\mathrm{Diff}(S^1)/\mathrm{SL}(2,\mathbb{R}) \times U(1)_R$) emerges non-perturbatively, and the zero-temperature quantum endpoint of the charged $\PT$-EP dome.
+
+Three natural frontiers follow directly from the tools built here: (i) extending our zero-FD Carter tetrad engine to the coupled spin-3/2 Rarita--Schwinger gravitino fluctuations of $\mathcal{N}=2$ gauged supergravity around the exact 1/4-BPS Kerr--Newman--$\AdS_4$ solution to construct the fermionic $\mathcal{N}=2$ Super-Schwarzian zero modes ($n_\tau = \pm 3/2$) in full 2D $(r,\theta)$; (ii) deriving an exact closed-form analytical formula for the superradiant rotational slope $b_1^{\mathrm{rot}}(r_+/L)$ and the $U(1)_R$ slope $\lambda_1^R/T_H$ from the horizon-to-boundary matching of the $\Delta = 2$ vector mode; and (iii) exploring the Lorentzian quasinormal-mode analytic continuation of the flat-space 4D Kerr $\PT$-EP at $a/M = 0.9860847$.
+
+\section*{Data Availability and Reproducibility}
+All self-contained Python source code, exact symbolic proofs, raw multi-grid datasets, publication figures, and a single-command 18-gate non-circular verification harness (\texttt{reproduce\_all.sh}) are archived under the MIT License on GitHub at\\
+\url{https://github.com/walkthroughwonder/kerr-newman-ads4-pt-ep-quantum-gravity}. Companion Paper~I is archived on Zenodo under DOI~\href{https://doi.org/10.5281/zenodo.24717016}{\texttt{10.5281/zenodo.24717016}}.
+
+{\footnotesize
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,29 @@
+{
+  "title": "PT-Symmetry-Breaking Exceptional Points and 1/4-BPS Super-Schwarzian Transitions in Coupled 4D Kerr-Newman-AdS4 Quantum Gravity",
+  "upload_type": "software",
+  "description": "Standalone zero-finite-difference 14-component coupled Einstein-Maxwell-Lambda and 10-component vacuum Carter tetrad spectral solver, exact symbolic proofs (0 == 0), datasets, 18-gate non-circular verification harness, and JHEP/PRD manuscript establishing the complete PT-Exceptional Point phase diagram of 4D Kerr and Kerr-AdS4 (including direct 9-digit flat-space 4D Kerr at a/M = 0.9860847), universal 4-parameter Kerr-Newman-AdS4 spin-2 Schwarzian decoupling, the exact 1/4-BPS simple-pole transition in the U(1)_EM x U(1)_phi doublet, the first 2D N=2 U(1)_R graviphoton zero mode, and termination of the charged PT-EP phase boundary at the 1/4-BPS quantum endpoint.",
+  "creators": [
+    {
+      "name": "Rosero, Edwin",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "quantum gravity",
+    "Kerr-Newman-AdS4",
+    "Kerr black hole",
+    "PT symmetry",
+    "exceptional point",
+    "Schwarzian modes",
+    "1/4-BPS supersymmetric black holes",
+    "Einstein-Maxwell"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24717016",
+      "relation": "continues",
+      "scheme": "doi"
+    }
+  ]
+}
