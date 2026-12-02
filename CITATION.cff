@@ -7,7 +7,7 @@ authors:
     given-names: Edwin
 repository-code: "https://github.com/walkthroughwonder/kerr-newman-ads4-pt-ep-quantum-gravity"
 license: MIT
-version: "1.0.0"
+version: "1.0.2"
 date-released: "2026-12-01"
 keywords:
   - quantum gravity
